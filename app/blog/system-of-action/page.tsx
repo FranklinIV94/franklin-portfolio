@@ -217,7 +217,7 @@ export default function BlogPost() {
             },
             {
               title: 'Trust Through Human-in-the-Loop',
-              desc: 'Every system we build includes verification gates. The DWC Wage Automation tool requires human review before generating state-compliant legal forms. The ALCC lead pipeline sends real-time notifications but lets humans triage and qualify. Agents propose, humans verify. Trust is architecture, not a compromise.',
+              desc: 'Every system we build includes verification gates. The DWC Wage Automation tool requires human review before generating state-compliant legal forms. The claims lead pipeline sends real-time notifications but lets humans triage and qualify. Agents propose, humans verify. Trust is architecture, not a compromise.',
             },
             {
               title: 'Dark Data Activation',

@@ -586,7 +586,7 @@ export const projects: Project[] = [
       '50-state DWC form mapping with state-specific field requirements',
       'Human-in-the-loop verification, AI suggests, human confirms',
       'State-compliant PDF generation with employer and employee data pre-fill',
-      'Built for All Lines Claims Consultants (ALCC)',
+      'Ran in live claims production, not a prototype',
     ],
     tags: ['AI', 'Workers Comp', 'Insurance', 'PDF', 'TypeScript', 'Supabase'],
     category: 'Production',
