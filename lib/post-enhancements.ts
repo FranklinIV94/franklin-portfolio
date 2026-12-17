@@ -20,6 +20,42 @@ export type PostEnhancement = {
 };
 
 export const postEnhancements: Record<string, PostEnhancement> = {
+  // if-open-source-loses
+  'if-open-source-loses': {
+    tldr: {
+      lines: [
+        "Open weights are a commercial question before they are a philosophy question: a firm that cannot afford frontier prices cannot build anything it keeps.",
+        "In twenty days the policy field moved on three fronts at once, and one of the two primary documents is a liability bill that names deployment, not just training.",
+        "Even with free weights and free data, nobody can hand you the definitions your business runs on, which is the only one of the three you cannot lose to a policy change.",
+      ],
+      keyTerm: "The definitions",
+      inOtherWords:
+        "Buying the model is renting the intelligence; writing down what your words mean is the only part you own outright.",
+    },
+    citations: [
+      {
+        label: "UK AI Security Institute — Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+        url: "https://www.aisi.gov.uk/",
+        supports: "The open-weight capability gap has closed on cyber ranges, per the institute's own publication.",
+      },
+      {
+        label: "CLAIM Act, S. 5886 IS (introduced bill text)",
+        url: null,
+        supports: "Liability for a developer of a model whose training, development, provision or deployment affects interstate commerce, regardless of the degree of care exercised.",
+      },
+      {
+        label: "NVIDIA Auto-Ontology (Apache-2.0), run against a thirteen-table schema, 26 November 2026",
+        url: "https://github.com/NVIDIA/auto-ontology",
+        supports: "The column-dictionary-versus-business-glossary failure: zero term families, seventy-five column descriptions.",
+      },
+      {
+        label: "Run a model on your own machine — the one-page map",
+        url: "https://prospyr305.com/resources/run-a-model-on-your-own-machine/",
+        supports: "The memory arithmetic, setup steps and licence check referenced in the closing section.",
+      },
+    ],
+  },
+
   // what-mit-actually-measured
   'what-mit-actually-measured': {
     tldr: {

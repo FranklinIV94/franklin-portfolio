@@ -10,6 +10,15 @@ export type BlogPost = {
 // Sorted newest first. Update this when adding new posts.
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'if-open-source-loses',
+    title: 'If open source loses, your AI costs whatever the labs decide',
+    excerpt:
+      'Open weights are a budget question before they are a philosophy question. What the last month changed in AI regulation, what a failing semantic layer taught us about definitions, and the five questions to ask any AI vendor before the price moves.',
+    date: 'December 16, 2026',
+    dateISO: '2026-12-16',
+    tag: 'AI Governance',
+  },
+  {
     slug: 'what-mit-actually-measured',
     title: 'The 95% Statistic Is Misquoted',
     excerpt:
