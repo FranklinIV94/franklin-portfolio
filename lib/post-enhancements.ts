@@ -49,6 +49,11 @@ export const postEnhancements: Record<string, PostEnhancement> = {
         supports: "The governed context layer and the manager for authoritative definitions discussed in the vendor section.",
       },
       {
+        label: "Google Workspace AI Tools Addendum, last modified 24 November 2026",
+        url: "https://workspace.google.com/terms/ai-tools/",
+        supports: "Agents must reach Workspace data through a Google MCP server, and Google Technical Information may not be stored for more than 30 days. A terms change, not a report. The page carries no effective date, so none is stated.",
+      },
+      {
         label: "Qwen3.8-27B model card, Apache-2.0 weights, 14 August 2026",
         url: "https://huggingface.co/Qwen/Qwen3.8-27B",
         supports: "An open-weight release runnable on local hardware, which is what the August row in the timeline refers to.",

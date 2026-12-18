@@ -202,9 +202,10 @@ export default function IfOpenSourceLoses() {
               <tr className="border-t border-border">
                 <td className="px-4 py-3 whitespace-nowrap">15 Dec 2026</td>
                 <td className="px-4 py-3">
-                  Google is reported to be restricting outside agents from Workspace data from February.
+                  Google&rsquo;s Workspace AI Tools Addendum, last modified 24 November, requires agents to go
+                  through Google&rsquo;s MCP and forbids storing Google technical information beyond 30 days.
                 </td>
-                <td className="px-4 py-3">Reported</td>
+                <td className="px-4 py-3">Terms</td>
               </tr>
               <tr className="border-t border-border">
                 <td className="px-4 py-3 whitespace-nowrap">16 Dec 2026</td>
@@ -274,7 +275,9 @@ export default function IfOpenSourceLoses() {
         <p>
           That is what makes it expensive. The wrong number arrived in the same format, at the same speed,
           with the same confidence as a right one, so the only person who can catch it is the person who
-          already knew the answer.
+          already knew the answer. I am not printing a client&rsquo;s revenue to make the point, so the gap
+          is described rather than shown. Run the same question on your own books and you will get a figure
+          of your own.
         </p>
 
         <p>
