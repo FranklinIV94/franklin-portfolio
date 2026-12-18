@@ -126,12 +126,12 @@ export default function IfOpenSourceLoses() {
         </p>
 
         <h2 className="font-display text-2xl font-bold text-white pt-4">
-          What has actually changed since June
+          What has actually changed since August
         </h2>
 
         <p>
-          Two of the items below are documents I have read. The rest are reports, and the list says so,
-          because the difference matters more than the headlines do.
+          Four of the items below are documents I have read. The rest are reports, and the list names the
+          publication, because the difference matters more than the headlines do.
         </p>
 
         <div className="overflow-x-auto rounded-xl border border-border">
@@ -145,9 +145,43 @@ export default function IfOpenSourceLoses() {
             </thead>
             <tbody className="text-gray-400">
               <tr className="border-t border-border">
-                <td className="px-4 py-3 whitespace-nowrap">June 2026</td>
-                <td className="px-4 py-3">A frontier model is withheld from public release.</td>
-                <td className="px-4 py-3">Reported</td>
+                <td className="px-4 py-3 whitespace-nowrap">14 Aug 2026</td>
+                <td className="px-4 py-3">
+                  Qwen3.8-27B ships with Apache-2.0 weights: a frontier-adjacent model anyone can download
+                  and run.
+                </td>
+                <td className="px-4 py-3">Primary source</td>
+              </tr>
+              <tr className="border-t border-border">
+                <td className="px-4 py-3 whitespace-nowrap">23 Sep 2026</td>
+                <td className="px-4 py-3">
+                  OpenAI and Anthropic cut prices on new models within days of publicly warning about
+                  frontier risk.
+                </td>
+                <td className="px-4 py-3">Reported &mdash; Mint</td>
+              </tr>
+              <tr className="border-t border-border">
+                <td className="px-4 py-3 whitespace-nowrap">15 Oct 2026</td>
+                <td className="px-4 py-3">
+                  Meta publishes weights for Muse Spark Open while keeping its frontier model, Muse Wonder,
+                  closed.
+                </td>
+                <td className="px-4 py-3">Reported &mdash; The Next Web</td>
+              </tr>
+              <tr className="border-t border-border">
+                <td className="px-4 py-3 whitespace-nowrap">19 Oct 2026</td>
+                <td className="px-4 py-3">
+                  Microsoft says it will license the weights of its 2.8 trillion-parameter model to trusted
+                  partners rather than release them.
+                </td>
+                <td className="px-4 py-3">Reported &mdash; TechRepublic</td>
+              </tr>
+              <tr className="border-t border-border">
+                <td className="px-4 py-3 whitespace-nowrap">20 Nov 2026</td>
+                <td className="px-4 py-3">
+                  OpenAI requires approval before a router or gateway may offer access to its models.
+                </td>
+                <td className="px-4 py-3">Terms</td>
               </tr>
               <tr className="border-t border-border">
                 <td className="px-4 py-3 whitespace-nowrap">26 Nov 2026</td>
@@ -155,13 +189,6 @@ export default function IfOpenSourceLoses() {
                   We ran NVIDIA&rsquo;s open-source semantic layer against a production-shaped schema.
                 </td>
                 <td className="px-4 py-3">We did it</td>
-              </tr>
-              <tr className="border-t border-border">
-                <td className="px-4 py-3 whitespace-nowrap">1 Dec 2026</td>
-                <td className="px-4 py-3">
-                  LinkedIn is reported to have blocked export of network contacts.
-                </td>
-                <td className="px-4 py-3">Reported</td>
               </tr>
               <tr className="border-t border-border">
                 <td className="px-4 py-3 whitespace-nowrap">15 Dec 2026</td>

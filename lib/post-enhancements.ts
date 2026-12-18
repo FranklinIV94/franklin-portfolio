@@ -25,7 +25,7 @@ export const postEnhancements: Record<string, PostEnhancement> = {
     tldr: {
       lines: [
         "Open weights are a commercial question before they are a philosophy question: a firm that cannot afford frontier prices cannot build anything it keeps.",
-        "Since June the policy field has moved on three fronts at once, and one of the two primary documents is a liability bill that names deployment, not just training.",
+        "Since August the ground has moved on three fronts at once: what it costs, who is allowed to use it, and who is liable when it is wrong. One of the primary documents is a liability bill that names deployment, not just training.",
         "Even with free weights and free data, nobody can hand you the definitions your business runs on, which is the only one of the three you cannot lose to a policy change.",
       ],
       keyTerm: "The definitions",
@@ -47,6 +47,16 @@ export const postEnhancements: Record<string, PostEnhancement> = {
         label: "Databricks, Introducing Unity Ontology: an open, governed context layer for enterprise AI, 16 December 2026",
         url: "https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai",
         supports: "The governed context layer and the manager for authoritative definitions discussed in the vendor section.",
+      },
+      {
+        label: "Qwen3.8-27B model card, Apache-2.0 weights, 14 August 2026",
+        url: "https://huggingface.co/Qwen/Qwen3.8-27B",
+        supports: "An open-weight release runnable on local hardware, which is what the August row in the timeline refers to.",
+      },
+      {
+        label: "OpenAI usage policies — approval required for model routers and AI gateways, effective 20 November 2026",
+        url: "https://openai.com/policies/usage-policies/",
+        supports: "A vendor requiring permission before an intermediary may offer access to its models. Terms, not a report.",
       },
       {
         label: "NVIDIA Auto-Ontology (Apache-2.0), run against a thirteen-table schema, 26 November 2026",
