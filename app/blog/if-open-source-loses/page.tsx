@@ -13,7 +13,7 @@ export const metadata = {
   openGraph: {
     title: 'If open source loses, your AI costs whatever the labs decide',
     description:
-      'Open weights are a budget question before they are a philosophy question. What changed in the last month, and what no licence protects.',
+      'Open weights are a budget question before they are a philosophy question. What changed in the last month, and what no license protects.',
     type: 'article',
     siteName: 'Franklin J Bryant IV',
     url: 'https://franklin.simplifyingbusinesses.com/blog/if-open-source-loses',
@@ -102,7 +102,7 @@ export default function IfOpenSourceLoses() {
           className="w-full"
         />
         <figcaption className="mt-2 text-xs text-gray-500 text-center">
-          Definitions are the part of this fight that no licence, bill or vendor can settle for you.
+          Definitions are the part of this fight that no license, bill or vendor can settle for you.
         </figcaption>
       </figure>
 
@@ -122,11 +122,11 @@ export default function IfOpenSourceLoses() {
         <p>
           There is a second thing, though, and it survives whichever way the policy fight goes. Even with
           free weights and free data, a model still has to know what your business means by
-          &ldquo;revenue.&rdquo; Nobody can hand you that, and no licence protects it.
+          &ldquo;revenue.&rdquo; Nobody can hand you that, and no license protects it.
         </p>
 
         <h2 className="font-display text-2xl font-bold text-white pt-4">
-          What the last twenty days actually changed
+          What has actually changed since June
         </h2>
 
         <p>
@@ -245,6 +245,12 @@ export default function IfOpenSourceLoses() {
         </p>
 
         <p>
+          That is what makes it expensive. The wrong number arrived in the same format, at the same speed,
+          with the same confidence as a right one, so the only person who can catch it is the person who
+          already knew the answer.
+        </p>
+
+        <p>
           &ldquo;What is gross margin on our services?&rdquo; was refused cleanly, with &ldquo;SQL could not
           be constructed.&rdquo; It said no, which is the right answer when the terms do not exist.
         </p>
@@ -257,8 +263,8 @@ export default function IfOpenSourceLoses() {
         </p>
 
         <p>
-          That single sentence is the most useful thing in this piece. Every section after this is a
-          restatement of it.
+          Nobody had to be wrong about the facts. The table was correct and the glossary was empty, which
+          is the whole failure in one line.
         </p>
 
         <h2 className="font-display text-2xl font-bold text-white pt-4">
@@ -272,7 +278,7 @@ export default function IfOpenSourceLoses() {
 
         <p>
           The data can be taken quietly. Your operating records are the corpus nobody can revoke, and
-          everyone else would like a licence to it.
+          everyone else would like a license to it.
         </p>
 
         <p>
@@ -309,6 +315,12 @@ export default function IfOpenSourceLoses() {
           restraint is not a control.
         </p>
 
+        <p>
+          The test for any workflow is whether the price doubling tomorrow would make it work you keep or
+          work you stop. If it is work you stop, the definition is the part you should have written down
+          first.
+        </p>
+
         <h2 className="font-display text-2xl font-bold text-white pt-4">
           Five questions for any AI vendor
         </h2>
@@ -329,6 +341,11 @@ export default function IfOpenSourceLoses() {
         </p>
 
         <p>
+          A good answer to the second question names the model, the hardware and the retention period in one
+          sentence. If the answer is that your data is secure, the question was not answered.
+        </p>
+
+        <p>
           If you want to test the first four on your own machine this week, I wrote the map for that:{' '}
           <a
             href="https://prospyr305.com/resources/run-a-model-on-your-own-machine/"
@@ -337,7 +354,7 @@ export default function IfOpenSourceLoses() {
           >
             running a model on your own machine
           </a>
-          , one page, with the memory arithmetic, the three ways in, and the licence check to do before
+          , one page, with the memory arithmetic, the three ways in, and the license check to do before
           anything commercial.
         </p>
 
@@ -349,6 +366,10 @@ export default function IfOpenSourceLoses() {
           ranges, which says nothing about whether a model can summarise a contract. And our own fallback is
           untested: we can switch model providers in hours, and we cannot yet run the work on our own
           hardware. I wrote that down rather than implying otherwise.
+        </p>
+
+        <p>
+          And the test itself: one run on one synthetic schema is a demonstration, not a study.
         </p>
 
         <p className="text-white">
@@ -364,7 +385,7 @@ export default function IfOpenSourceLoses() {
             is not the problem.
           </p>
           <a
-            href="/contact"
+            href="/book"
             className="inline-block rounded-full bg-accent px-5 py-2 text-sm font-semibold text-canvas"
           >
             Book 15 minutes

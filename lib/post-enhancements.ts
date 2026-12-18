@@ -25,7 +25,7 @@ export const postEnhancements: Record<string, PostEnhancement> = {
     tldr: {
       lines: [
         "Open weights are a commercial question before they are a philosophy question: a firm that cannot afford frontier prices cannot build anything it keeps.",
-        "In twenty days the policy field moved on three fronts at once, and one of the two primary documents is a liability bill that names deployment, not just training.",
+        "Since June the policy field has moved on three fronts at once, and one of the two primary documents is a liability bill that names deployment, not just training.",
         "Even with free weights and free data, nobody can hand you the definitions your business runs on, which is the only one of the three you cannot lose to a policy change.",
       ],
       keyTerm: "The definitions",
@@ -35,13 +35,18 @@ export const postEnhancements: Record<string, PostEnhancement> = {
     citations: [
       {
         label: "UK AI Security Institute — Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
-        url: "https://www.aisi.gov.uk/",
-        supports: "The open-weight capability gap has closed on cyber ranges, per the institute's own publication.",
+        url: "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+        supports: "Comparable performance to a frontier model on the institute's own cyber ranges. Comparably is not the same as closed, and the body text says so.",
       },
       {
-        label: "CLAIM Act, S. 5886 IS (introduced bill text)",
-        url: null,
+        label: "CLAIM Act, S. 5886 IS (introduced bill text, 119th Congress)",
+        url: "https://www.govinfo.gov/content/pkg/BILLS-119s5886is/html/BILLS-119s5886is.htm",
         supports: "Liability for a developer of a model whose training, development, provision or deployment affects interstate commerce, regardless of the degree of care exercised.",
+      },
+      {
+        label: "Databricks, Introducing Unity Ontology: an open, governed context layer for enterprise AI, 16 December 2026",
+        url: "https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai",
+        supports: "The governed context layer and the manager for authoritative definitions discussed in the vendor section.",
       },
       {
         label: "NVIDIA Auto-Ontology (Apache-2.0), run against a thirteen-table schema, 26 November 2026",
@@ -51,7 +56,7 @@ export const postEnhancements: Record<string, PostEnhancement> = {
       {
         label: "Run a model on your own machine — the one-page map",
         url: "https://prospyr305.com/resources/run-a-model-on-your-own-machine/",
-        supports: "The memory arithmetic, setup steps and licence check referenced in the closing section.",
+        supports: "The memory arithmetic, setup steps and license check referenced in the closing section.",
       },
     ],
   },
@@ -158,7 +163,7 @@ export const postEnhancements: Record<string, PostEnhancement> = {
         label: 'Hugging Face · nvidia/DeepSeek-V4-Flash-NVFP4 model card',
         url: 'https://huggingface.co/nvidia/DeepSeek-V4-Flash-NVFP4',
         supports:
-          'Released 28 May 2026; quantized from DeepSeek open weights with NVIDIA Model Optimizer; 284B total / 13B active parameters; targeted at Blackwell; MIT licence; deployment geography listed as global.',
+          'Released 28 May 2026; quantized from DeepSeek open weights with NVIDIA Model Optimizer; 284B total / 13B active parameters; targeted at Blackwell; MIT license; deployment geography listed as global.',
       },
       {
         label: 'Hugging Face · nvidia/MiniMax-M2.7-NVFP4 model card',
