@@ -6,7 +6,7 @@ export const metadata = {
     'A commercial argument for open weights from a firm that would be squeezed first: what the last month changed in AI regulation, what a failing semantic layer taught us about definitions, and the five questions to ask any AI vendor before the price moves.',
   keywords: [
     'Franklin J Bryant IV', 'Franklin Bryant', 'Prospyr 305', 'open weights', 'open source AI',
-    'AI regulation', 'CLAIM Act', 'SAFE AI Act', 'TRACE Act', 'AI Security Institute',
+    'AI regulation', 'CLAIM Act', 'SAFE AI Act', 'AI Security Institute',
     'local AI', 'semantic layer', 'AI vendor lock-in', 'AI governance', 'AI definitions',
   ],
   alternates: { canonical: '/blog/if-open-source-loses' },
@@ -397,6 +397,21 @@ export default function IfOpenSourceLoses() {
 
         <p>
           And the test itself: one run on one synthetic schema is a demonstration, not a study.
+        </p>
+
+        <p>
+          We measured the gap rather than guessing at it. On the machines we own, the largest model that
+          runs honestly is a 14B at four-bit quantization &mdash; about nine gigabytes, on a box with 15 GB
+          of RAM and no graphics card. It drafts and it classifies; it does not write production code. The
+          next step that would actually substitute is a mixture-of-experts model with about three billion
+          active parameters, roughly twenty gigabytes at the same quantization, and that one needs 64 GB of
+          RAM and a 16&ndash;24 GB GPU. Every model we actually think with today is somebody else&rsquo;s
+          endpoint.
+        </p>
+
+        <p className="text-white">
+          That is the honest position, and it is also the commercial one: anyone selling you independence
+          because the weights are downloadable is selling you a 3B model and calling it a strategy.
         </p>
 
         <p className="text-white">
