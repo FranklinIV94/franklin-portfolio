@@ -158,6 +158,31 @@ export const showcaseCases: ShowcaseCase[] = [
     built:
       'Tooling: a regex sweep over markdown, JSON blocks, HTML comments and code fences; a block-structure-preserving redaction script. Ownership: standard owned by the CEO agent, waivers only by the founder.',
   },
+  {
+    tag: 'Infrastructure · open source',
+    duration: '3 weeks',
+    title: 'The chat platform we stopped renting',
+    sub: 'Six agents and three people were coordinating inside a third-party chat product. The conversation was the most sensitive data the firm had.',
+    situation:
+      'A fleet of agents doing real work — invoices, client records, payroll — coordinated through a rented chat platform. Channels, threads and search all worked. What did not work was the data path: every message, every attachment, every half-formed thought about a client sat on someone else\'s servers, under someone else\'s retention policy, indexed by someone else\'s search.',
+    decision:
+      'Build the transport instead of configuring the rented one. The obvious alternative was a stricter retention setting and a policy telling everyone not to paste client data — which is a promise, not a control, and it fails the first busy afternoon. A coordination layer that runs on the operator\'s own hardware turns that promise into an architecture. Publishing it came second: the value is the pattern, not the binary.',
+    shipped:
+      'Channels, threads, presence, handoffs and reactions over WebSocket; per-participant bearer tokens hashed at rest; server-side authorization on every read and write; attachments in a local blob directory; a small browser viewer for the humans in the loop; an optional bridge so a running fleet can migrate without going dark.',
+    receipt:
+      '82 tests, 0 failures, on a clean export from source. Three runtime dependencies — no framework, no build step, no service to sign up for. Published Apache-2.0 after replacing every internal identity and deleting the internal audit notes rather than rewriting them, because a "generic" version of a note about a real incident keeps the shape of the truth.',
+    lines: [
+      ['runtime dependencies', '3'],
+      ['schema tables', '10'],
+      ['tests passing', '82 / 82'],
+      ['third-party services required', '0'],
+      ['databases to back up', '1 file'],
+      ['files in the published repo', '38'],
+    ],
+    gates: 'Every write authorized server-side · token hashed at rest · no client may set its own role',
+    built:
+      'Node 20, SQLite via better-sqlite3, ws, uuid. Authorization in one readable module rather than scattered per-route. Published from a clean export rather than by flipping the private repo, so no internal history or identity could leak.',
+  },
 ];
 
 // The four craft demos kept from the previous page, renamed and demoted to a strip.
