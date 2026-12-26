@@ -8,10 +8,10 @@
 //   2. A hard per-request ceiling (input length, output tokens, model) so no single call is expensive.
 //   3. A rate limit and a daily cap, so a public endpoint is not an open invoice.
 //
-// Deliberate limitation, stated here so nobody discovers it in production: the counters live in module
-// scope, which on Vercel means per-instance and reset on cold start. That is adequate for a preview
-// under review. Before this goes on the public site it needs a durable store (Vercel KV / Upstash) or
-// the cap is advisory. Do not remove this paragraph — it is the honest description of the guarantee.
+// On the counters: they now live in the portal's Postgres (POST /api/ask-meter), which is durable across
+// cold starts and parallel lambdas. The in-memory map below is a fallback for when the portal is
+// unreachable — it keeps a runaway script from hammering a dead meter, and it is explicitly not the
+// guarantee. If the meter answers, the meter decides.
 
 import { NextRequest, NextResponse } from 'next/server';
 import { ASK_STATIC, ASK_SERVICES, ASK_PROJECTS, type AskLine } from '@/lib/ask-corpus';
@@ -211,6 +211,45 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // Durable meter. The portal owns the counting; this box only reports the visitor's address.
+  // Degraded means the meter could not be reached — the in-memory limit above still applied, so the
+  // request proceeds rather than turning a working page into an error page.
+  let metered = 'unavailable';
+  // A dedicated key, not PORTAL_API_KEY. That one is the legacy shared credential (107 days old) and it
+  // authenticates as "legacy", which the meter's allow-list rejects — and repointing it would change the
+  // actor on every intake row. One var for one purpose.
+  const portalKey = process.env.PORTAL_ASK_KEY;
+  if (portalKey) {
+    try {
+      const mres = await fetch(
+        `${(process.env.PORTAL_BASE_URL || 'https://onboarding.simplifyingbusinesses.com').replace(/\/$/, '')}/api/ask-meter`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-api-key': portalKey, 'x-agent-name': 'prospyr' },
+          body: JSON.stringify({ ip }),
+          signal: AbortSignal.timeout(4000),
+        },
+      );
+      if (mres.ok) {
+        const m = await mres.json();
+        metered = m?.degraded ? 'degraded' : 'ok';
+        if (m?.allowed === false) {
+          return NextResponse.json(
+            {
+              error:
+                m.reason === 'per_ip'
+                  ? 'That is a lot of questions for one day. Email franklin@prospyr305.com and a person will answer.'
+                  : 'The assistant has hit its daily ceiling. Email franklin@prospyr305.com and a person will answer.',
+            },
+            { status: 429 },
+          );
+        }
+      }
+    } catch {
+      /* falls through as 'unavailable'; the in-memory brake already ran */
+    }
+  }
+
   const key = process.env.OPENAI_API_KEY;
   if (!key) {
     return NextResponse.json(
@@ -261,6 +300,7 @@ export async function POST(req: NextRequest) {
       answer,
       usage: data?.usage ?? null,
       model: MODEL,
+      metered,
     });
   } catch (err: any) {
     const aborted = err?.name === 'AbortError';
