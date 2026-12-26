@@ -93,6 +93,19 @@ albs_block = "\n".join(
 ALBS_CATEGORY = "fractional-cfo-and-bookkeeping"
 ALBS_HOME = "https://simplifyingbusinesses.com/solutions/"
 
+# Scope corrections. These are the operator's own statements about his own firm (Franklin,
+# 2026-12-26), and they override the thinner field text in services.json. A generated corpus that
+# contradicts the owner is worse than no corpus: the agent was telling visitors that process
+# implementation was "not included" in a build whose whole first half IS the process work.
+SCOPE_ADDITIONS = {
+    "Agent Workforce Design & Build": (
+        " Implementing the process IS the first half of the build: mapping the current workflow on "
+        "paper, naming the handoffs and decision points, deciding what stays manual, and only then "
+        "wiring agents into it. A visitor who says they need someone to implement processes so the "
+        "business can use AI is describing this service."
+    ),
+}
+
 
 # ---------------------------------------------------------------- services digest
 lines = []
@@ -112,7 +125,8 @@ for s in svc["services"]:
     lines.append(
         f"- {s['name']} [{firm} · {s.get('category','')} · {s.get('kind','')}] "
         f"price: {price} | timeline: {timeline} | "
-        f"best for: {best} | you get: {deliverable} | {url}"
+        f"best for: {best} | you get: {deliverable}"
+        f"{SCOPE_ADDITIONS.get(s['name'], '')} | {url}"
     )
 services_block = "\n".join(lines)
 
