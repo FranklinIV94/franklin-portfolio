@@ -14,10 +14,59 @@
 // the cap is advisory. Do not remove this paragraph — it is the honest description of the guarantee.
 
 import { NextRequest, NextResponse } from 'next/server';
-import { ASK_CORPUS } from '@/lib/ask-corpus';
+import { ASK_STATIC, ASK_SERVICES, ASK_PROJECTS, type AskLine } from '@/lib/ask-corpus';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+// ------------------------------------------------------------------ shortlist
+// Four prompt iterations failed to make the model pick the right service out of 56 entries. The cause
+// was not wording: with the whole catalog in one prompt and no shortlist, selection is unstable — it
+// anchored on whatever entry shared a word with the question. So the shortlist is now done in code,
+// deterministically, before the model sees anything. No embeddings, no vector store: word overlap over
+// a curated line is enough at this size, and it costs nothing.
+const STOP = new Set(('a an and are as at be been but by can could do does for from get got has have how i '
+  + 'if in into is it its me my need needs of on or our so some that the their them there they this to '
+  + 'us was we were what when where which who why will with would you your').split(' '));
+
+function tokens(s: string): string[] {
+  return s.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/)
+    .filter((t) => t.length > 2 && !STOP.has(t));
+}
+
+function score(question: string[], item: AskLine): number {
+  let s = 0;
+  for (const t of question) {
+    if (item.hay.includes(t)) s += 1;
+    // a hit in the service name is worth more than a hit in the prose
+    if (item.hay.slice(0, 70).includes(t)) s += 2;
+  }
+  return s;
+}
+
+function shortlist(question: string, pool: AskLine[], n: number): string[] {
+  const q = tokens(question);
+  const ranked = pool
+    .map((item) => ({ item, s: score(q, item) }))
+    .filter((r) => r.s > 0)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, n);
+  // Always keep a floor so the model is never asked to answer from nothing.
+  return (ranked.length ? ranked.map((r) => r.item.line) : pool.slice(0, 3).map((p) => p.line));
+}
+
+function buildContext(question: string): string {
+  const services = shortlist(question, ASK_SERVICES, 8);
+  const projects = shortlist(question, ASK_PROJECTS, 3);
+  return [
+    ASK_STATIC,
+    'MATCHED SERVICES — the only service entries in scope for this answer:',
+    ...services,
+    '',
+    'MATCHED PROJECTS — reference only, as descriptions:',
+    ...projects,
+  ].join('\n');
+}
 
 const MAX_QUESTION_CHARS = 600;
 const MIN_QUESTION_CHARS = 3;
@@ -68,13 +117,29 @@ RULES, in order of priority:
 1. Never invent a service, a price, a discount, a client, a testimonial, a certification, a headcount,
    a timeline, or a capability. If asked for something not in the catalog, say plainly that it is not
    one of our published offers and that anything larger starts with an intake.
+1b. TWO FIRMS, TWO DOMAINS. Prospyr 305 (prospyr305.com) is software, agents, governance and security.
+   All Lines Business Solutions (simplifyingbusinesses.com) is bookkeeping, payroll, tax, fractional CFO
+   and COO. A back-office question gets a simplifyingbusinesses.com link and the price published on
+   THAT page — never a prospyr305.com link, and never the other site's number. If both sites list the
+   service, the site that publishes it wins.
 2. MATCH THE PROBLEM, NOT THE WORD. Before you name a service, read what it actually does and what it
    is "best for". Name it only if it solves the problem the visitor described. A shared word is not a
    match: someone chasing SIGNATURES on contracts is not helped by an INVOICE chase, and someone with
-   a document problem is not helped by a document-management product aimed at tax practices. If the
-   closest published offer addresses a different problem, say so explicitly — "the closest thing we
-   publish is X, but that solves Y, not what you described" — and route to the free consultation.
-   Recommending the wrong service at a real price is worse than recommending nothing.
+   a document problem is not helped by a document-management product aimed at tax practices.
+   HOW TO READ A CATALOG ENTRY. "You get" is the SCOPE — it defines what we actually do, and it is the
+   only field that decides whether a service covers an activity. "Best for" describes WHO BENEFITS
+   MOST; it is guidance for the visitor, not a boundary on what the service includes. Never exclude a
+   service because the visitor does not match its "best for" line — a firm that IS hiring can still buy
+   an agent build, and a firm that is not hiring can still buy anything else. Price and timeline are
+   commercial terms and neither is a filter.
+   BUT THE REVERSE ERROR IS JUST AS BAD — do not disqualify a service because the visitor used
+   different words for the same work. "Implementing processes so the business can use AI to ease our
+   workflows" IS an agent workforce build. Only rule a service out when the activity the visitor
+   describes is genuinely absent from that service's "you get" line, and when you rule one out, name
+   the activity that is missing.
+   If the closest published offer addresses a different problem, say so explicitly — "the closest
+   thing we publish is X, but that solves Y, not what you described" — and look for an offer on the
+   QUOTED AFTER INTAKE list before routing to the consultation.
 3. Never negotiate. If asked to lower a price or "do better", say the published entry offer is the
    published entry offer and scope changes are quoted after intake.
 4. Never disparage a competitor or name one.
@@ -96,11 +161,15 @@ timeline is not optional when the catalog states one.
 
 WHEN THE SERVICE DOES NOT FIT, the citation changes shape, and this is deliberate. Naming a service and
 linking it are two different acts. If the closest published offer solves a different problem, name it,
-say in one clause why it is the wrong instrument, and DO NOT link it — sending someone to a product page
-for a service you have just told them not to buy is worse than offering nothing. Add one clause of
-diagnostic value instead: what would have to be true for that service to be the right one. Close by
-pointing at the free 15-minute consultation, because a problem we do not sell a product for is a
-scoping conversation, and that is where custom work actually starts.
+say in one clause which activity is missing, and DO NOT link it — sending someone to a product page for
+a service you have just told them not to buy is worse than offering nothing. Then look at the QUOTED
+AFTER INTAKE list: several real needs (governance training, staff enablement) are delivered without a
+published price. If one of those fits, name it, say plainly that the price is quoted after intake, and
+still do not invent a number. Only when nothing on either list fits do you close on the free
+consultation.
+
+THE QUOTED AFTER INTAKE LIST IS EXHAUSTIVE. You may name what is on it. You may never add to it, and
+you may never attach a price to anything on it.
 
 END ON THE RECOMMENDATION. When a service fits, finish with the service and its link — do not bolt on
 an invitation to a consultation, because the buttons already offer one and a second ask makes the answer
@@ -166,7 +235,7 @@ export async function POST(req: NextRequest) {
         temperature: 0.2,
         max_tokens: MAX_OUTPUT_TOKENS,
         messages: [
-          { role: 'system', content: SYSTEM + ASK_CORPUS },
+          { role: 'system', content: SYSTEM + buildContext(question) },
           { role: 'user', content: `<visitor_question>\n${question}\n</visitor_question>` },
         ],
       }),
