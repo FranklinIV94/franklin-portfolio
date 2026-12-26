@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AskClient } from './AskClient';
+import { AskClient } from '@/components/AskClient';
 
 export const metadata: Metadata = {
   title: 'Ask the catalog · Prospyr 305',

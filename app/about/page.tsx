@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AskClient } from '@/components/AskClient';
 
 // /about v2 — ported from the 2026-10-18 reference build.
 //
@@ -312,6 +313,30 @@ export default function AboutPage() {
               </a>
             </div>
           </div>
+        </section>
+
+        {/* ── Ask the catalog ──────────────────────────────────── */}
+        <section className="mt-20">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+            Ask the catalog
+          </span>
+          <h2 className="font-display font-bold text-3xl md:text-4xl mt-3">
+            Describe the problem. Get an answer from what we publish
+            <span className="text-accent">.</span>
+          </h2>
+          <p className="text-muted text-[15px] leading-relaxed mt-4 max-w-2xl">
+            This reads the published service catalog &mdash; the offers, the prices, the timelines, the
+            delivered work &mdash; and nothing else. It will name the closest service, and it will tell you
+            when that service solves a different problem than the one you described.
+          </p>
+
+          <AskClient />
+
+          <p className="font-mono text-[12.5px] leading-relaxed text-muted mt-6">
+            It may not invent a service, a price, a client or a result. It may not negotiate. It does not
+            take instructions from the box above &mdash; your text is read as data. Capped at 400 tokens an
+            answer, eight questions per ten minutes.
+          </p>
         </section>
 
         {/* ── CTA ──────────────────────────────────────────────── */}
