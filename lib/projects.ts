@@ -59,7 +59,7 @@ export const projects: Project[] = [
     tier: 'selected',
     domains: ['Business Ops', 'Healthcare'],
     order: 0,
-  },,
+  },
   {
     slug: 'agent-code-of-conduct',
     title: 'Agent Code of Conduct',
