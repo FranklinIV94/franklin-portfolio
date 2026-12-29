@@ -308,9 +308,10 @@ export default function Home() {
                 >
                   Book 15 minutes →
                 </a>
-                <p className="text-xs text-muted mt-3">
-                  Booking runs on software I built. It&apos;ll be on my calendar before you close the tab.
-                </p>
+                {/* The "Booking runs on software I built" line lives in components/Hero.tsx only.
+                    It appeared here as well, so a visitor read the same sentence twice on one page
+                    and the second one had no punch left. Kept in the hero, where it lands before
+                    the first scroll. */}
               </motion.div>
 
               <motion.div
