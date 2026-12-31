@@ -17,6 +17,8 @@ export const CONTACT = {
   /** Published on /contact ("If it is urgent, call …") and in the footer. */
   phone: '(561) 589-8900',
   phoneHref: 'tel:+15615898900',
+  /** Same number, for the Text control. Rebuilt from phoneHref so the two can never drift. */
+  smsHref: 'sms:+15615898900',
   /** Published in the site footer on every page. */
   email: 'franklin@prospyr305.com',
   form: '/contact',

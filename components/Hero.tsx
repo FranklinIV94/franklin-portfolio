@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { getLatestBlogPost } from '@/lib/blog';
+import { ContactActions } from '@/components/ContactActions';
 
 export function Hero() {
   const ref = useRef<HTMLDivElement>(null);
@@ -53,23 +54,13 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
           className="flex flex-col gap-4"
         >
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="/book"
-              className="inline-flex items-center gap-2 bg-accent text-canvas font-semibold px-6 py-3 rounded-xl hover:bg-accent/90 transition-colors duration-200"
-            >
-              Book 15 minutes
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
-            <a
-              href={`/blog/${latestPost.slug}`}
-              className="inline-flex items-center gap-2 border border-border text-white font-semibold px-6 py-3 rounded-xl hover:border-accent/40 transition-colors duration-200"
-            >
-              {latestPost.title} →
-            </a>
-          </div>
+          <ContactActions />
+          <a
+            href={`/blog/${latestPost.slug}`}
+            className="text-xs text-muted hover:text-accent transition-colors"
+          >
+            Latest writing: {latestPost.title} →
+          </a>
           <p className="text-xs text-muted">
             Booking runs on software I built. It&apos;ll be on my calendar before you close the tab.
           </p>

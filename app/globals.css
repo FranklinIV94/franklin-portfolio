@@ -388,6 +388,42 @@ article .space-y-6 pre code {
 .delay-400 { animation-delay: 400ms; }
 .delay-500 { animation-delay: 500ms; }
 
+/* Contact actions — book / text / call (2026-12-31)
+   Rise out of a blur on mount; the group tilts a few degrees toward the pointer with a spotlight
+   that follows it; each control leans toward the cursor a few pixels. Everything below is inside a
+   `no-preference` guard, so the reduced-motion kill switch at the foot of this file wins outright
+   for anyone who asked their OS to stop things moving.
+
+   Note the mount animation uses the independent `translate` property, not `transform`: the magnetic
+   hover writes `transform` inline, and an animation on `transform` with `forwards` would keep
+   overriding it forever. Two separate properties, no fight. */
+@media (prefers-reduced-motion: no-preference) {
+  .ca-item {
+    opacity: 0;
+    translate: 0 18px;
+    filter: blur(6px);
+    animation: caRise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  @keyframes caRise {
+    to { opacity: 1; translate: 0 0; filter: blur(0); }
+  }
+  .ca-group {
+    transform: perspective(900px) rotateX(var(--ca-rx, 0deg)) rotateY(var(--ca-ry, 0deg));
+    transition: transform 0.25s ease-out;
+  }
+  .ca-item {
+    transition: transform 0.18s ease-out, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .ca-glow {
+    opacity: 0;
+    background: radial-gradient(240px circle at var(--ca-mx, 50%) var(--ca-my, 50%),
+                rgba(200, 255, 87, 0.10), transparent 65%);
+    transition: opacity 0.25s ease;
+  }
+  .ca-group:hover .ca-glow { opacity: 1; }
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
