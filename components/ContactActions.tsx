@@ -100,7 +100,7 @@ export function ContactActions() {
   return (
     <div ref={groupRef} className="ca-group relative rounded-2xl">
       <div className="ca-glow pointer-events-none absolute -inset-6 rounded-3xl" aria-hidden="true" />
-      <div className="relative flex flex-wrap items-stretch gap-3">
+      <div className="relative flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-stretch">
         {ACTIONS.map((a, i) => (
           <a
             key={a.key}
@@ -110,8 +110,8 @@ export function ContactActions() {
             href={a.href}
             className={
               a.primary
-                ? 'ca-item inline-flex flex-col justify-center rounded-xl bg-accent px-6 py-3 font-semibold text-canvas transition-colors duration-200 hover:bg-accent/90'
-                : 'ca-item inline-flex flex-col justify-center rounded-xl border border-border px-5 py-3 text-white transition-colors duration-200 hover:border-accent/50'
+                ? 'ca-item flex w-full flex-col justify-center rounded-xl bg-accent px-6 py-3 font-semibold text-canvas transition-colors duration-200 hover:bg-accent/90 sm:w-auto'
+                : 'ca-item flex w-full flex-col justify-center rounded-xl border border-border px-5 py-3 text-white transition-colors duration-200 hover:border-accent/50 sm:w-auto'
             }
             style={{ animationDelay: `${120 + i * 90}ms` }}
           >
