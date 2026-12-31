@@ -36,7 +36,15 @@ const ACTIONS = [
   { key: 'call', label: 'Call', sub: 'Weekdays, ET', href: CONTACT.phoneHref, primary: false },
 ] as const;
 
-export function ContactActions({ bookTarget }: { bookTarget?: string } = {}) {
+export function ContactActions({
+  bookTarget,
+  variant = 'full',
+}: {
+  bookTarget?: string;
+  /** 'full' = book + text + call. 'alternatives' = text + call only, for a page that already has
+   *  the booking form on it (a second identical green "Book" button is decoration, not a choice). */
+  variant?: 'full' | 'alternatives';
+} = {}) {
   const groupRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Array<HTMLAnchorElement | null>>([]);
 
@@ -101,7 +109,7 @@ export function ContactActions({ bookTarget }: { bookTarget?: string } = {}) {
     <div ref={groupRef} className="ca-group relative rounded-2xl">
       <div className="ca-glow pointer-events-none absolute -inset-6 rounded-3xl" aria-hidden="true" />
       <div className="relative flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-stretch">
-        {ACTIONS.map((a, i) => (
+        {ACTIONS.filter((a) => variant === 'full' || a.key !== 'book').map((a, i) => (
           <a
             key={a.key}
             ref={(el) => {

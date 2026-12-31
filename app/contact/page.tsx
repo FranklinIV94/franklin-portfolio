@@ -125,9 +125,9 @@ export default function ContactPage() {
           {/* Faster than the form: two one-tap paths. Book scrolls to the fields. */}
           <div className="mt-12 border-t border-border pt-8">
             <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-              Faster than a form
+              Would rather not type it out
             </div>
-            <ContactActions bookTarget="#request" />
+            <ContactActions variant="alternatives" bookTarget="#request" />
             <p className="mt-4 text-xs text-muted">
               Or write to{' '}
               <a
