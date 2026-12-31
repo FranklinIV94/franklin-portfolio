@@ -16,6 +16,17 @@ const nextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        // 2026-12-31: /book and /contact were two forms on one intake contract. Merged onto
+        // /contact; every existing "Book 15 minutes" link, bookmark and inbound URL keeps working.
+        source: '/book',
+        destination: '/contact',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -22,7 +22,7 @@ export const CONTACT = {
   /** Published in the site footer on every page. */
   email: 'franklin@prospyr305.com',
   form: '/contact',
-  booking: '/book',
+  booking: '/contact',
 } as const;
 
 export const PATHS = {

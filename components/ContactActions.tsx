@@ -36,7 +36,7 @@ const ACTIONS = [
   { key: 'call', label: 'Call', sub: 'Weekdays, ET', href: CONTACT.phoneHref, primary: false },
 ] as const;
 
-export function ContactActions() {
+export function ContactActions({ bookTarget }: { bookTarget?: string } = {}) {
   const groupRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Array<HTMLAnchorElement | null>>([]);
 
@@ -107,7 +107,7 @@ export function ContactActions() {
             ref={(el) => {
               itemRefs.current[i] = el;
             }}
-            href={a.href}
+            href={a.key === 'book' && bookTarget ? bookTarget : a.href}
             className={
               a.primary
                 ? 'ca-item flex w-full flex-col justify-center rounded-xl bg-accent px-6 py-3 font-semibold text-canvas transition-colors duration-200 hover:bg-accent/90 sm:w-auto'

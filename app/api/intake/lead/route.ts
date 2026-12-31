@@ -8,6 +8,15 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { firstName, lastName, email, phone, company } = body;
 
+    // The free-text answer ("What isn't finished?") used to be collected into React state on /book
+    // and never sent. It now travels: here as `message`, forwards to the portal as `additionalNotes`
+    // so it lands on the lead row, not only in the notification email.
+    const note =
+      (typeof body.message === 'string' && body.message.trim()) ||
+      (typeof body.notes === 'string' && body.notes.trim()) ||
+      (typeof body.details === 'string' && body.details.trim()) ||
+      null;
+
     if (!firstName || !lastName || !email) {
       return NextResponse.json(
         { error: 'firstName, lastName, and email are required' },
@@ -21,7 +30,7 @@ export async function POST(req: NextRequest) {
       phone,
       company,
       service: body.service ?? body.interest ?? body.topic ?? null,
-      message: body.message ?? body.notes ?? body.details ?? null,
+      message: note,
     };
 
     // Forward to ALBS portal API
@@ -31,7 +40,7 @@ export async function POST(req: NextRequest) {
       res = await fetch(PORTAL_API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ firstName, lastName, email, phone, company }),
+        body: JSON.stringify({ firstName, lastName, email, phone, company, additionalNotes: note }),
       });
       data = await res.json();
     } catch (e) {
