@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { ContactActions } from '@/components/ContactActions';
 
 export default function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
@@ -68,10 +69,17 @@ export default function ContactPage() {
             <h1 className="font-display font-bold text-5xl md:text-6xl leading-tight mb-4">
               Book a consultation<span className="text-accent">.</span>
             </h1>
-            <p className="text-muted text-lg leading-relaxed mb-10">
+            <p className="text-muted text-lg leading-relaxed mb-8">
               Tell us a bit about yourself and we&apos;ll get you set up with access to schedule
               a time that works.
             </p>
+
+            <div className="mb-10">
+              <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                Faster than a form
+              </div>
+              <ContactActions />
+            </div>
 
             {sent && (
               <div className="mb-8 rounded-2xl border border-accent/40 bg-accent/[0.06] p-6">
