@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { leadEmailHtml, notifyOwner } from '@/lib/notify';
+import { scoreSubmission, verdictLine } from '@/lib/intake-spam';
 
 const PORTAL_API = 'https://onboarding.simplifyingbusinesses.com/api/v1/intake';
 
@@ -24,6 +25,28 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Spam gate (2026-12-31). Scores the submission; a quarantined one still reaches the portal so
+    // the record exists, but it does not send an email and its notes carry the reason. Nothing is
+    // dropped — the failure mode we are avoiding is a real lead that never arrives.
+    const hourLocal =
+      typeof body.hourLocal === 'number'
+        ? body.hourLocal
+        : new Date().getHours();
+    const verdict = scoreSubmission({
+      firstName,
+      lastName,
+      email,
+      phone,
+      company,
+      message: note,
+      service: body.service ?? body.interest ?? body.topic ?? null,
+      honeypot: body.company_website ?? body.hp ?? body.honeypot ?? null,
+      elapsedMs: typeof body.elapsedMs === 'number' ? body.elapsedMs : null,
+      hourLocal,
+    });
+    const spamLine = verdictLine(verdict);
+    const noteForPortal = spamLine ? `${spamLine}\n\n${note ?? ''}`.trim() : note;
+
     const lead = {
       name: `${firstName ?? ''} ${lastName ?? ''}`.trim(),
       email,
@@ -40,7 +63,11 @@ export async function POST(req: NextRequest) {
       res = await fetch(PORTAL_API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ firstName, lastName, email, phone, company, additionalNotes: note }),
+        body: JSON.stringify({
+          firstName, lastName, email, phone, company,
+          additionalNotes: noteForPortal,
+          source: verdict.quarantine ? 'form-spam-suspect' : undefined,
+        }),
       });
       data = await res.json();
     } catch (e) {
@@ -55,6 +82,18 @@ export async function POST(req: NextRequest) {
 
     // Notify regardless of outcome. A lead that failed to record is exactly the one worth an email:
     // silently losing an enquiry is worse than a noisy inbox.
+    // A quarantined submission is recorded and then goes quiet: no email, no reply-to, no clutter.
+    // Bots get the same neutral acknowledgement a person gets, so the gate teaches them nothing.
+    if (verdict.quarantine) {
+      console.log(
+        `[intake-spam] quarantined score=${verdict.score} hard=${verdict.hard} :: ${verdict.reasons.join('; ')}`
+      );
+      return NextResponse.json({
+        success: true,
+        message: 'Thanks — we have your details and will come back to you today.',
+      });
+    }
+
     await notifyOwner({
       subject: ok
         ? `Site enquiry — ${lead.name || 'unknown'}${lead.company ? ` (${lead.company})` : ''}`

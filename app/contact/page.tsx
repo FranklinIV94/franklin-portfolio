@@ -19,7 +19,7 @@
  * enquiry. Do not "fix" them.
  */
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ContactActions } from '@/components/ContactActions';
 import { CONTACT } from '@/lib/site';
@@ -35,6 +35,9 @@ export default function ContactPage() {
     orgname: '',
   });
   const [what, setWhat] = useState('');
+  // Spam gate inputs: a field no human can see, and how long the visitor took to fill the form.
+  const [hp, setHp] = useState('');
+  const mountedAt = useRef(Date.now());
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,6 +54,8 @@ export default function ContactPage() {
           phone: fields.phoneline,
           company: fields.orgname,
           message: what,
+          company_website: hp,
+          elapsedMs: Date.now() - mountedAt.current,
         }),
       });
 
@@ -240,6 +245,21 @@ export default function ContactPage() {
                 onChange={handleChange}
                 placeholder="Company (optional)"
                 className={input}
+              />
+            </div>
+
+            {/* Honeypot: off-screen, unlabelled, untabbable, and hidden from screen readers. A
+                person never sees it; the bots that fill every input do. */}
+            <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+              <label htmlFor="company_website">Company website</label>
+              <input
+                id="company_website"
+                type="text"
+                name="company_website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={hp}
+                onChange={(e) => setHp(e.target.value)}
               />
             </div>
 
