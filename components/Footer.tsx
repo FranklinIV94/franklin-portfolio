@@ -34,7 +34,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mb-20">
           <Link
-            href="/book"
+            href="/contact"
             className="inline-flex items-center gap-2 rounded-lg bg-accent text-accent-ink text-[14.5px] font-semibold px-6 py-3.5 hover:brightness-95 transition"
           >
             Book a 15-minute call <span aria-hidden="true">&rarr;</span>

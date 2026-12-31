@@ -351,7 +351,7 @@ export default function AboutPage() {
               it, whether or not we work together.
             </p>
             <div className="flex flex-wrap gap-2.5 justify-center mt-6">
-              <Link href="/book" className="inline-flex items-center bg-accent text-canvas font-semibold rounded-full px-6 py-3 hover:opacity-90 transition-opacity">
+              <Link href="/contact" className="inline-flex items-center bg-accent text-canvas font-semibold rounded-full px-6 py-3 hover:opacity-90 transition-opacity">
                 Book 15 minutes
               </Link>
               <Link href="/showcase" className="inline-flex items-center border border-border text-white font-semibold rounded-full px-6 py-3 hover:border-accent/50 transition-colors">

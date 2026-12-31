@@ -658,7 +658,7 @@ export default function ShowcasePage() {
                 Fifteen minutes. You describe the work that keeps not getting done; you leave with the acceptance test we would write
                 for it. No deck.
               </p>
-              <Link href="/book" className="inline-flex items-center gap-2 bg-accent text-canvas font-semibold rounded-full px-6 py-3 mt-6 hover:opacity-90 transition-opacity">
+              <Link href="/contact" className="inline-flex items-center gap-2 bg-accent text-canvas font-semibold rounded-full px-6 py-3 mt-6 hover:opacity-90 transition-opacity">
                 Book 15 minutes
               </Link>
               <p className="text-[12.5px] text-muted mt-4">Or start with the free assessment: twelve dimensions, five minutes, a scored report.</p>

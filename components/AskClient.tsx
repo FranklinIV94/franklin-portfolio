@@ -145,7 +145,7 @@ export function AskClient() {
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5 border-t border-dashed border-border pt-5">
               <a
-                href="/book"
+                href="/contact"
                 className="inline-flex items-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-canvas transition-opacity hover:opacity-90"
               >
                 Book 15 minutes

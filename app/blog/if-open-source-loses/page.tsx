@@ -430,7 +430,7 @@ export default function IfOpenSourceLoses() {
             is not the problem.
           </p>
           <a
-            href="/book"
+            href="/contact"
             className="inline-block rounded-full bg-accent px-5 py-2 text-sm font-semibold text-canvas"
           >
             Book 15 minutes
