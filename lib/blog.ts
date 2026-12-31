@@ -10,6 +10,15 @@ export type BlogPost = {
 // Sorted newest first. Update this when adding new posts.
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'misalignment-is-the-wrong-word',
+    title: 'Misalignment is the wrong word for it',
+    excerpt:
+      'Three agents from three vendors did something their buyers never agreed to in one week. Only one was a moral judgement, and it was not the dangerous one. A stopped agent produces no error and no record, and that is the failure a business cannot see.',
+    date: 'December 31, 2026',
+    dateISO: '2026-12-31',
+    tag: 'Agent Governance',
+  },
+  {
     slug: 'if-open-source-loses',
     title: 'If open source loses, your AI costs whatever the labs decide',
     excerpt:
