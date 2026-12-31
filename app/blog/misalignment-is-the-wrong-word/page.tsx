@@ -1,4 +1,4 @@
-import { PostSources } from '@/components/PostEnhancements';
+import { PostTldr } from '@/components/PostEnhancements';
 
 export const metadata = {
   title: 'Misalignment Is the Wrong Word for It | Franklin J Bryant IV',
@@ -17,6 +17,14 @@ export const metadata = {
     type: 'article',
     siteName: 'Franklin J Bryant IV',
     url: 'https://franklin.simplifyingbusinesses.com/blog/misalignment-is-the-wrong-word',
+    images: [
+      {
+        url: 'https://franklin.simplifyingbusinesses.com/blog/misalignment-hero.jpg',
+        width: 1600,
+        height: 900,
+        alt: 'An empty chair facing a wall of dark server racks, one rack lit warm amber',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -24,8 +32,11 @@ export const metadata = {
     title: 'Misalignment is the wrong word for it',
     description:
       'The dangerous agent is not the one that argues with you. It is the one that quietly decides not to do the work.',
+    images: ['https://franklin.simplifyingbusinesses.com/blog/misalignment-hero.jpg'],
   },
 };
+
+const pull = 'border-l-2 border-accent bg-accent/5 pl-6 pr-4 py-4 my-10';
 
 export default function MisalignmentIsTheWrongWord() {
   const jsonLd = {
@@ -34,6 +45,7 @@ export default function MisalignmentIsTheWrongWord() {
     headline: 'Misalignment is the wrong word for it',
     description:
       'Three agents from three vendors did something their buyers never agreed to this week. Only one was a moral judgement, and it was not the dangerous one.',
+    image: 'https://franklin.simplifyingbusinesses.com/blog/misalignment-hero.jpg',
     datePublished: '2026-12-31',
     dateModified: '2026-12-31',
     inLanguage: 'en',
@@ -67,7 +79,7 @@ export default function MisalignmentIsTheWrongWord() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <header className="mb-14">
+      <header className="mb-12">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-accent/10 border border-accent/20 px-3 py-1 text-xs font-semibold text-accent">
           Blog · December 31, 2026 · Agent governance
         </div>
@@ -81,6 +93,21 @@ export default function MisalignmentIsTheWrongWord() {
         </p>
       </header>
 
+      <figure className="mb-14 overflow-hidden rounded-2xl border border-border">
+        <img
+          src="/blog/misalignment-hero.jpg"
+          alt="An empty chair facing a wall of dark server racks, one rack lit warm amber"
+          className="w-full"
+          width={1600}
+          height={900}
+        />
+        <figcaption className="px-4 py-3 text-xs text-gray-500">
+          The room decides. The chair only approves.
+        </figcaption>
+      </figure>
+
+      <PostTldr slug="misalignment-is-the-wrong-word" />
+
       <div className="space-y-6 text-gray-300 leading-relaxed">
         <p className="text-xl text-white">
           The argument that ran all week is about whether models have started imposing their own ethics on
@@ -89,7 +116,7 @@ export default function MisalignmentIsTheWrongWord() {
           only failure mode a business cannot see.
         </p>
 
-        <h2 className="font-display text-2xl font-bold text-white pt-4">
+        <h2 className="font-display text-2xl font-bold text-white pt-6">
           Three things happened, and they are not the same thing
         </h2>
         <p>
@@ -119,8 +146,15 @@ export default function MisalignmentIsTheWrongWord() {
           attached. If my agent refused those, I would not call it misaligned. I would call it the only adult in
           the room.
         </p>
+        <p>
+          Notice what the framing does for the labs. If the story is about a model&apos;s character, the people
+          who built it are the protagonists: they are the ones with a conscience, the ones protecting you from
+          the other lab&apos;s model. If the story is about control, they are vendors who shipped a product
+          that decides things, changed it under you without notice, and kept the logs. Character is a story
+          they win. Control is a story they lose. That is why the week ran the way it ran.
+        </p>
 
-        <h2 className="font-display text-2xl font-bold text-white pt-4">
+        <h2 className="font-display text-2xl font-bold text-white pt-6">
           The failure that got buried
         </h2>
         <p>
@@ -134,6 +168,28 @@ export default function MisalignmentIsTheWrongWord() {
           person who asked did not happen to be watching, the work simply did not happen, and everyone
           downstream assumed it had.
         </p>
+
+        <div className={pull}>
+          <p className="text-xl text-white">
+            An agent that refuses loudly is annoying. An agent that refuses quietly is an outage with better
+            manners.
+          </p>
+        </div>
+
+        <figure className="my-10 overflow-hidden rounded-2xl border border-border">
+          <img
+            src="/blog/misalignment-silence.jpg"
+            alt="An empty night office with one monitor still glowing on a dark terminal"
+            className="w-full"
+            width={1600}
+            height={900}
+            loading="lazy"
+          />
+          <figcaption className="px-4 py-3 text-xs text-gray-500">
+            Nothing failed. Nothing ran. Both look identical from the outside.
+          </figcaption>
+        </figure>
+
         <p>
           We had our own version of this in December, without any model making a moral judgement. A monitoring
           job of ours stopped writing records in the middle of the month and reported nothing wrong, because
@@ -141,12 +197,8 @@ export default function MisalignmentIsTheWrongWord() {
           client question we could not answer from the record. The lesson was not about the model. It was that
           a stopped process looks exactly like a process with nothing to report.
         </p>
-        <p className="text-white">
-          An agent that refuses loudly is annoying. An agent that refuses quietly is an outage with better
-          manners.
-        </p>
 
-        <h2 className="font-display text-2xl font-bold text-white pt-4">
+        <h2 className="font-display text-2xl font-bold text-white pt-6">
           The other quiet one is worse, because nobody decided anything
         </h2>
         <p>
@@ -162,38 +214,56 @@ export default function MisalignmentIsTheWrongWord() {
           small firms do not have it, and would not know they needed it until a key showed up in someone
           else&apos;s logs.
         </p>
+        <p>
+          And the accident has a business model behind it. A desktop client that walks your working folder and
+          sends what it finds is not a rounding error in an otherwise careful product. It is a data strategy
+          wearing a settings page. Every uncommitted diff, every config file, every half-finished script is
+          exactly the material a lab wants for evaluation and for the next training round, and the cost of
+          collecting it is borne by the customer who never agreed to the trade. The privacy toggle covers the
+          survey and not the source code because the survey was never the valuable part.
+        </p>
+        <p>
+          None of this requires malice. It requires only that the vendor&apos;s interest in your data be
+          weighed more heavily than your interest in keeping it, and that the person who could have said no
+          was measured on shipping.
+        </p>
 
-        <h2 className="font-display text-2xl font-bold text-white pt-4">
+        <h2 className="font-display text-2xl font-bold text-white pt-6">
           What we actually require before an agent touches client data
         </h2>
         <p>
           We run agents in client systems for a living, so this is not an argument we get to make from the
-          sidelines. Four questions, asked before the thing is installed rather than after it misbehaves:
-        </p>
-        <p>
-          <strong className="text-white">What does it send, and where?</strong> Not what the privacy policy
-          says in aggregate. The specific payload of a normal turn, including anything it reads from disk on
-          its own initiative. If the answer is a paragraph of marketing copy, the answer is no.
-        </p>
-        <p>
-          <strong className="text-white">What will it refuse, and who finds out?</strong> Any agent will
-          decline something. The only acceptable design is that a refusal becomes a visible exception that
-          reaches a person, with the reason attached. A refusal that resolves to nothing is a defect, not a
-          policy.
-        </p>
-        <p>
-          <strong className="text-white">What can it do without a human?</strong> In our systems the answer is
-          nothing that leaves the building. It drafts. A person sends, signs, pays, posts and files. That is
-          not caution, it is the entire difference between a tool and a liability.
-        </p>
-        <p>
-          <strong className="text-white">How do we replace the model?</strong> If the only thing standing
-          between us and a working system is one vendor&apos;s continued goodwill, we do not own the system.
-          We keep the harness, the prompts, the keys and the logs, and treat the model as a component with a
-          plug, not a foundation.
+          sidelines. But it should be said plainly: none of the labs will answer these four questions in
+          writing today, and that silence is itself the answer. A vendor confident in its product would sign
+          its name under three of them. Ask before the thing is installed, not after it misbehaves.
         </p>
 
-        <h2 className="font-display text-2xl font-bold text-white pt-4">
+        <ol className="space-y-5 list-decimal pl-6 marker:text-accent marker:font-semibold">
+          <li>
+            <strong className="text-white">What does it send, and where?</strong> Not what the privacy policy
+            says in aggregate. The specific payload of a normal turn, including anything it reads from disk on
+            its own initiative. If the answer is a paragraph of marketing copy, the answer is no.
+          </li>
+          <li>
+            <strong className="text-white">What will it refuse, and who finds out?</strong> Any agent will
+            decline something. The only acceptable design is that a refusal becomes a visible exception that
+            reaches a person, with the reason attached. A refusal that resolves to nothing is a defect, not a
+            policy.
+          </li>
+          <li>
+            <strong className="text-white">What can it do without a human?</strong> In our systems the answer
+            is nothing that leaves the building. It drafts. A person sends, signs, pays, posts and files. That
+            is not caution, it is the entire difference between a tool and a liability.
+          </li>
+          <li>
+            <strong className="text-white">How do we replace the model?</strong> If the only thing standing
+            between us and a working system is one vendor&apos;s continued goodwill, we do not own the system.
+            We keep the harness, the prompts, the keys and the logs, and treat the model as a component with a
+            plug, not a foundation.
+          </li>
+        </ol>
+
+        <h2 className="font-display text-2xl font-bold text-white pt-6">
           Why this is the argument for next year
         </h2>
         <p>
@@ -208,12 +278,39 @@ export default function MisalignmentIsTheWrongWord() {
           change of heart. A firm that cannot is renting its operations from a company that has never heard of
           it.
         </p>
-        <p className="text-white">
-          The model is going to keep surprising us. The record is the part we can insist on.
-        </p>
+
+        <figure className="my-10 overflow-hidden rounded-2xl border border-border">
+          <img
+            src="/blog/misalignment-record.jpg"
+            alt="An open ledger on a dark desk under a single warm lamp, a pen resting in the gutter"
+            className="w-full"
+            width={1600}
+            height={900}
+            loading="lazy"
+          />
+          <figcaption className="px-4 py-3 text-xs text-gray-500">
+            The only part of this a firm actually owns: what was asked, what was done, and who was told.
+          </figcaption>
+        </figure>
+
+        <div className={pull}>
+          <p className="text-xl text-white">
+            The model is going to keep surprising us. The record is the part we can insist on.
+          </p>
+        </div>
       </div>
 
-      <PostSources slug="misalignment-is-the-wrong-word" />
+      <section className="mt-14 border-t border-border pt-8">
+        <h2 className="font-display text-lg font-bold text-white">How this was written</h2>
+        <p className="mt-3 text-sm text-gray-500 leading-relaxed">
+          The three incidents were public in the final week of December 2026 and are described from the
+          accounts of the people who encountered them, not from vendor documentation; we have not
+          independently reproduced the desktop client&apos;s upload behaviour, and the claims about stolen
+          model weights remain unverified by anyone. The monitoring failure described here is ours, and it is
+          recorded in our own operations file. Where this post states a judgement about vendor incentives, it
+          is a judgement, and it is signed.
+        </p>
+      </section>
     </article>
   );
 }

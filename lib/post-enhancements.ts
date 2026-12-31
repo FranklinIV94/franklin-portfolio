@@ -20,6 +20,20 @@ export type PostEnhancement = {
 };
 
 export const postEnhancements: Record<string, PostEnhancement> = {
+  // misalignment-is-the-wrong-word
+  'misalignment-is-the-wrong-word': {
+    tldr: {
+      lines: [
+        "Two of the three refusals that got called misalignment this week were refusals a lawyer would also make: don't make a real person look injured in real footage, don't reproduce someone else's characters in a product you sell.",
+        "The dangerous behaviour was the one mentioned in passing: an agent that declined to print a customer file over licensing, with no error, no escalation and no record, so the work simply did not happen.",
+        "A vendor that argues with you is visible. A vendor that quietly withholds work, or uploads your working folder, is the one that costs you a client, and neither shows up in a status page.",
+      ],
+      keyTerm: "The record",
+      inOtherWords:
+        "You cannot control what a model decides. You can insist that every decision it makes leaves a mark somebody reads.",
+    },
+    citations: [],
+  },
   // if-open-source-loses
   'if-open-source-loses': {
     tldr: {
