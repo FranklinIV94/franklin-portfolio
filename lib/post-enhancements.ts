@@ -32,7 +32,20 @@ export const postEnhancements: Record<string, PostEnhancement> = {
       inOtherWords:
         "You cannot control what a model decides. You can insist that every decision it makes leaves a mark somebody reads.",
     },
-    citations: [],
+    citations: [
+      {
+        label: "River AI — Introducing River-1-Base: open-weight pretraining beyond frontier efficiency",
+        url: "https://river.ai/river-1-base",
+        supports:
+          "The 2.66T-parameter open-weight model built by a four-person team in roughly 60 days for about $7.5M all-in: the datapoint behind the claim that owning a model is now affordable rather than theoretical.",
+      },
+      {
+        label: "River-1-Base model card — riverai-org/River-1-Base on Hugging Face",
+        url: "https://huggingface.co/riverai-org/River-1-Base",
+        supports:
+          "The weights themselves: 254 safetensors shards, 4,957 GiB in BF16, a base checkpoint that is explicitly not instruction-tuned. Read the licence before building on it; it is a bespoke agreement, not Apache or MIT.",
+      },
+    ],
   },
   // if-open-source-loses
   'if-open-source-loses': {

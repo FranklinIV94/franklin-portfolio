@@ -298,6 +298,40 @@ export default function MisalignmentIsTheWrongWord() {
           </figcaption>
         </figure>
 
+        <h2 className="font-display text-2xl font-bold text-white pt-6">
+          And it stopped being a philosophy argument this week
+        </h2>
+        <p>
+          Everything above would be an argument about principles if owning a model were still a fantasy. It is not,
+          and the proof landed the same day this post did: a team of <strong className="text-white">four people</strong>{' '}
+          published a 2.66-trillion-parameter open-weight model they pretrained in roughly{' '}
+          <strong className="text-white">sixty days</strong> for about{' '}
+          <strong className="text-white">$7.5 million all-in</strong>. Not a research demo. Downloadable weights,
+          1M-token context, and their own stated mission is that organisations should own the models they run day to
+          day rather than rent them.
+        </p>
+        <p>
+          Read that number again, because it is the whole argument in one line. Four people and a weekend of
+          GPU-hours that a mid-sized firm could finance. The reason to keep renting a vendor&apos;s judgement was
+          always that nobody else could build the thing. That reason is gone, and what remains is a business model,
+          not a technical limit.
+        </p>
+        <p>
+          Which is why the alternative to a vendor&apos;s opinion should be <em>your own model, your own data and your
+          own record</em>, not a better vendor. The work people actually need to do with these systems is not
+          decorative: research that might find something in a scan, a security team modelling how an agent swarm
+          behaves before it arrives, a developer hardening a friend&apos;s website over a weekend. None of that
+          should be gated by a policy written by someone who has never met the person doing the work, and none of it
+          should fail because a classifier decided, silently, that it would rather not.
+        </p>
+        <p>
+          <strong className="text-white">An uncensored model is not an unaccountable one.</strong> That distinction is
+          the whole point of this post. You want the tool to have no opinions about your work, and you want a person
+          to remain answerable for what gets done with it. Own the model, keep the record, put a human at the send
+          button. The first gives you freedom from somebody else&apos;s judgement. The second is what makes that
+          freedom survivable when it is your name on the invoice.
+        </p>
+
         <div className={pull}>
           <p className="text-xl text-white">
             The model is going to keep surprising us. The record is the part we can insist on.
@@ -313,7 +347,9 @@ export default function MisalignmentIsTheWrongWord() {
           independently reproduced the desktop client&apos;s upload behaviour, and the claims about stolen
           model weights remain unverified by anyone. The monitoring failure described here is ours, and it is
           recorded in our own operations file. Where this post states a judgement about vendor incentives, it
-          is a judgement, and it is signed.
+          is a judgement, and it is signed. River-1-Base is cited as evidence about economics, not as a
+          recommendation or a relationship: we do not run it, we have not tested it, and its licence is a bespoke
+          agreement that we have not signed anything under.
         </p>
       </section>
     </article>
