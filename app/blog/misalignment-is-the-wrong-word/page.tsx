@@ -1,4 +1,4 @@
-import { PostTldr } from '@/components/PostEnhancements';
+import { PostTldr, PostSources } from '@/components/PostEnhancements';
 
 export const metadata = {
   title: 'Misalignment Is the Wrong Word for It | Franklin J Bryant IV',
@@ -352,6 +352,8 @@ export default function MisalignmentIsTheWrongWord() {
           agreement that we have not signed anything under.
         </p>
       </section>
+
+      <PostSources slug="misalignment-is-the-wrong-word" />
     </article>
   );
 }
