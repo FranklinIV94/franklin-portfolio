@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import servicesData from '@/data/services.json';
 import { AskClient } from '@/components/AskClient';
 
 // /about v2 — ported from the 2026-10-18 reference build.
@@ -213,33 +212,6 @@ export default function AboutPage() {
                 <div className="mt-4 pt-3 border-t border-dashed border-border text-[13px] text-muted">
                   <b className="text-muted font-medium">Carried forward:</b> {b.carry}
                 </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* ── What you can buy ─────────────────────────────────── */}
-        <section className="mt-20">
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">What you can buy</span>
-          <h2 className="font-display font-bold text-3xl md:text-4xl mt-3">
-            Three services, with the prices on the page<span className="text-accent">.</span>
-          </h2>
-          <p className="text-muted mt-3 max-w-2xl">
-            I do not sell discovery calls. Each of these has a published price, a deliverable and a
-            timeline, and every agent involved drafts while a person approves every send, signature,
-            payment and post. The same list is machine-readable at{' '}
-            <a href="/services.json" className="text-accent hover:underline">/services.json</a>.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-7">
-            {servicesData.map((s) => (
-              <article key={s.id} className="rounded-2xl border border-border bg-surface p-6 flex flex-col">
-                <h3 className="font-display font-bold text-lg leading-snug">{s.name}</h3>
-                <p className="text-accent font-mono text-[12.5px] mt-3">{s.price}</p>
-                <p className="text-muted text-[14.5px] leading-relaxed mt-3 flex-1">{s.summary}</p>
-                <p className="text-[12.5px] text-muted mt-4 pt-3 border-t border-dashed border-border">{s.status}</p>
-                <Link href="/contact" className="mt-4 inline-block text-sm text-accent hover:underline">
-                  Ask about this →
-                </Link>
               </article>
             ))}
           </div>

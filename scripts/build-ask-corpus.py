@@ -16,6 +16,7 @@ Hard rules encoded here (not in the prompt alone):
   - scope_limits and how_to_engage are carried verbatim, because they are the refusal material.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -36,7 +37,15 @@ def fetch(url, dest):
 
 
 tmp = pathlib.Path("/tmp")
-svc_raw = fetch("https://prospyr305.com/services.json", tmp / "ask-services.json")
+# Override for regenerating before the marketing site ships: point ASK_SERVICES_JSON at a local
+# public/services.json built from prospyr305-com. Default stays the published URL, because the
+# corpus may only promise what the site actually states.
+_local = pathlib.Path(os.environ.get("ASK_SERVICES_JSON", ""))
+if str(_local) and _local.is_file():
+    svc_raw = _local.read_text()
+    print(f"services.json: LOCAL {_local} (not the published URL)")
+else:
+    svc_raw = fetch("https://prospyr305.com/services.json", tmp / "ask-services.json")
 llms = fetch("https://prospyr305.com/llms.txt", tmp / "ask-llms.txt")
 svc = json.loads(svc_raw)
 
