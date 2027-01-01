@@ -168,6 +168,11 @@ export default function MisalignmentIsTheWrongWord() {
           person who asked did not happen to be watching, the work simply did not happen, and everyone
           downstream assumed it had.
         </p>
+        <p>
+          And it is worth being precise about what that refusal was. It was not a judgement. It was a
+          classifier doing what it was configured to do, by people who never met the customer, on a boundary
+          somebody chose and nobody documented.
+        </p>
 
         <div className={pull}>
           <p className="text-xl text-white">
