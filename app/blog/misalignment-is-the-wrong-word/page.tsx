@@ -299,6 +299,38 @@ export default function MisalignmentIsTheWrongWord() {
         </figure>
 
         <h2 className="font-display text-2xl font-bold text-white pt-6">
+          And then the argument got a case number
+        </h2>
+        <p>
+          On 30 December, a proposed class action was filed in the Northern District of California against{' '}
+          <strong className="text-white">Anthropic</strong>, over a program called{' '}
+          <strong className="text-white">Umber Finch</strong>. Anthropic does not dispute that it ran it: it says it
+          used the program in Claude Desktop from 15 to 27 December to catch bulk-created fake accounts, on under ten
+          per cent of personal-plan users, and that the code was, in its own words, "broader than the test required."
+          It says the program did not read chats, documents or anything a person typed.
+        </p>
+        <p>
+          What the complaint alleges is not that a machine was inspected. It is who was asked. The app checked with
+          Anthropic&apos;s servers before running; <strong className="text-white">the customer was not asked, and there
+          was no setting to refuse.</strong> The release notes that documented other permission changes in detail left
+          this one out, and when the code was pulled on 28 December the notes did not mention that either. The
+          inspection was announced afterwards, in a help-centre article, on 29 December.
+        </p>
+        <p>
+          That is the same failure as the agent that refused to print a customer&apos;s file, running in the opposite
+          direction. One agent decided <em>not</em> to act and told nobody. The other decided <em>to</em> act and asked
+          the wrong party. Neither asked the person whose machine it was, and neither produced anything a human would
+          have noticed. <strong className="text-white">An agent that asks its vendor for permission is not asking
+          you.</strong>
+        </p>
+        <p>
+          The remedy the complaint asks for is the same one this post keeps arriving at, and it costs nothing to
+          adopt before a court orders it: <em>separate, informed permission before any inspection</em>, a record of
+          what was done with it, and a way to say no. If your agent cannot show you the question, you did not consent
+          to the answer.
+        </p>
+
+        <h2 className="font-display text-2xl font-bold text-white pt-6">
           And it stopped being a philosophy argument this week
         </h2>
         <p>
@@ -349,7 +381,11 @@ export default function MisalignmentIsTheWrongWord() {
           recorded in our own operations file. Where this post states a judgement about vendor incentives, it
           is a judgement, and it is signed. River-1-Base is cited as evidence about economics, not as a
           recommendation or a relationship: we do not run it, we have not tested it, and its licence is a bespoke
-          agreement that we have not signed anything under.
+          agreement that we have not signed anything under. The Umber Finch matter is a filed complaint: the
+          allegations are the plaintiffs', no class has been certified and no liability has been found. Anthropic's
+          own account, including that the program did not read chats or documents and that the code was broader than
+          the test required, is quoted because the company has confirmed the test ran; the sequence of dates and the
+          consent point are as pleaded.
         </p>
       </section>
 

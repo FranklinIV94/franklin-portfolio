@@ -34,6 +34,18 @@ export const postEnhancements: Record<string, PostEnhancement> = {
     },
     citations: [
       {
+        label: "Hall Attorneys — Anthropic Claude Desktop Privacy Class Action (Umber Finch)",
+        url: "https://www.hallattorneys.com/anthropic",
+        supports:
+          "The filing of 30 December 2026 in N.D. Cal., the December dates, the list of fields collected as Anthropic itself describes them, and the allegation that the app checked with Anthropic's servers before running while customers were not asked and had no setting to refuse. Allegations only: no class certified, no liability found.",
+      },
+      {
+        label: "Nicholas Hall — announcement of the proposed class action against Anthropic",
+        url: "https://x.com/nicholashall/status/2138418559361630314",
+        supports:
+          "Counsel's own statement that the complaint alleges Claude users' privacy rights were violated by secretly inspecting their computers without consent.",
+      },
+      {
         label: "River AI — Introducing River-1-Base: open-weight pretraining beyond frontier efficiency",
         url: "https://river.ai/river-1-base",
         supports:
