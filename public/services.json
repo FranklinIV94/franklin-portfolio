@@ -1,0 +1,52 @@
+{
+  "updated": "2027-01-01",
+  "publisher": {
+    "name": "Franklin J Bryant IV",
+    "firm": "Prospyr 305",
+    "email": "franklin@prospyr305.com",
+    "phone": "+1-561-589-8900",
+    "url": "https://prospyr305.com"
+  },
+  "note": "Published prices, no sales call required. Every agent drafts and a person approves every send, signature, payment and post.",
+  "services": [
+    {
+      "id": "operations-agents",
+      "name": "Operations Agents — pick three",
+      "summary": "Twenty operations jobs a team does by hand. You pick three; a person still approves every send.",
+      "price": "$595 setup, then monthly at scope",
+      "priceNote": "No per-agent metering. The rate depends on how many systems an agent must reach and how often it runs.",
+      "timeline": "One week in shadow, then live inside 30 days",
+      "deliverable": "Three agents chosen from a published menu of twenty: inbox triage, meeting prep, follow-up chasing, SOP writing, invoice chasing, order status, support drafting, review responses, lead qualification, quote building, scheduling, onboarding, inventory watching, weekly reporting, expense sorting, contract checking, hiring screening, vendor comparison, process auditing and quality checking. Each reads from systems you already run and hands back a draft or a flag. A person sends, signs, pays, posts and files.",
+      "bestFor": "Firms where operations sit with one or two people and work goes quiet: enquiries that wait, quotes that stall, invoices nobody chases.",
+      "status": "Nine of the twenty are running today and can be demonstrated before you commit.",
+      "url": "https://prospyr305.com/services",
+      "contact": "https://franklin.simplifyingbusinesses.com/contact"
+    },
+    {
+      "id": "revenue-operations-agents",
+      "name": "Revenue Operations Agents — Capture, Convert, Collect",
+      "summary": "Eleven places the business is already losing money, at a fixed monthly fee.",
+      "price": "$650/mo per stage, $1,650/mo for all three stages, plus $595 setup",
+      "priceNote": "Priced against work recovered rather than hours saved. No percentage of revenue, no success fee, no per-agent metering, because a fee tied to your top line makes us an adversary of your accountant.",
+      "timeline": "First stage live inside 30 days",
+      "deliverable": "Capture and respond: speed to lead, missed-call text-back, 24/7 receptionist, lead qualification. Convert and close: quote automation, booking and no-show reminders, proposals and agreements, follow-up until yes or no. Retain and collect: CRM reactivation, review requests, invoice and payment follow-up. Four run today, four are first-month, three are built on request. Every first-month row is an open project on our board, checked weekly against the page the client was given.",
+      "bestFor": "Any business whose enquiries, quotes or invoices currently end in silence rather than in a yes or a no.",
+      "status": "Four of the eleven are running today.",
+      "url": "https://prospyr305.com/services",
+      "contact": "https://franklin.simplifyingbusinesses.com/contact"
+    },
+    {
+      "id": "execution-record",
+      "name": "The Execution Record",
+      "summary": "Logs tell you it ran. A record tells you what it did, and who said yes.",
+      "price": "From $2,500",
+      "priceNote": "The $2,500 audit — ten actions from the last 30 days, a verdict per action — comes off the build if you proceed within 90 days.",
+      "timeline": "Audit 5 business days; build 3 to 4 weeks",
+      "deliverable": "One workflow instrumented so every action is reconstructable by you rather than by us: a correlation ID through every step, decision telemetry instead of a reasoning dump, and a write-audit trail naming the agent, the principal, the operation, the resource, the authorization decision and an idempotency key. At handover you pick ten real actions, including a failure and a refusal, and all ten reconstruct from the record alone or the build is not finished.",
+      "bestFor": "Firms with an agent in production that touches money, client records or an approval, where more than one party can act and nobody can prove who did what.",
+      "status": "Running on our own systems.",
+      "url": "https://prospyr305.com/services/execution-record/",
+      "contact": "https://franklin.simplifyingbusinesses.com/contact"
+    }
+  ]
+}
